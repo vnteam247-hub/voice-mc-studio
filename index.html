@@ -1,1 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Luyện Giọng, Phát Âm L/N &amp; MC</title>
 
+  <!-- Font chữ tiếng Việt phổ biến -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Thư viện đọc file Word (.docx) phía trình duyệt -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- KHU VỰC A: THANH ĐIỀU KHIỂN & TRẠNG THÁI -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <h1>Luyện Giọng &amp; MC Studio</h1>
+        <p class="subtitle">Phát âm L/N · Nhắc chữ · Cao độ · Chấm giọng · Lưu Drive</p>
+      </div>
+
+      <div class="status-group" aria-live="polite">
+        <span id="micStatusBadge" class="badge badge-neutral">Micro: Chưa bật</span>
+        <span id="driveStatusBadge" class="badge badge-neutral">Drive: Chưa nối</span>
+        <span id="timerDisplay" class="timer-pill">00:00</span>
+        <button id="toggleSettingsBtn" type="button" class="btn btn-outline btn-sm">
+          Cấu hình Drive &amp; AI
+        </button>
+      </div>
+    </div>
+
+    <!-- Bảng cấu hình thu gọn (Google Apps Script URL & AI API Key) -->
+    <section id="settingsPanel" class="settings-drawer hidden" aria-label="Cấu hình hệ thống">
+      <div class="container settings-grid">
+        <div class="field">
+          <label for="appsScriptUrlInput">Google Apps Script Web App URL (Lưu Drive/Sheets &amp; lấy Link)</label>
+          <input
+            id="appsScriptUrlInput"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+
+        <div class="field">
+          <label for="aiApiKeyInput">AI API Key (Tùy chọn — dùng cho chấm sâu L/N, trọng âm &amp; truyền cảm MC)</label>
+          <input
+            id="aiApiKeyInput"
+            type="password"
+            placeholder="Dán API Key (lưu cục bộ trên trình duyệt này)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="gradingModeSelect">Chế độ chấm sau khi ghi âm</label>
+          <select id="gradingModeSelect">
+            <option value="auto">Tự động (Trình duyệt + AI nếu có Key)</option>
+            <option value="local">Chỉ trình duyệt (Nhanh, miễn phí, không dùng AI)</option>
+            <option value="ai">Ưu tiên phân tích sâu bằng AI</option>
+          </select>
+        </div>
+
+        <div class="settings-actions">
+          <label class="checkbox-inline">
+            <input id="autoSaveDriveCheckbox" type="checkbox" checked />
+            <span>Tự động lưu bản ghi &amp; lịch sử khi dừng</span>
+          </label>
+          <button id="saveSettingsBtn" type="button" class="btn btn-primary btn-sm">
+            Lưu cấu hình
+          </button>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH: 1 CỘT TRÊN MOBILE, 2 CỘT TRÊN DESKTOP -->
+  <main class="container workspace-grid">
+    <!-- CỘT TRÁI / PHẦN TRÊN: NẠP BÀI & TINH CHỈNH KIỂU CHỮ -->
+    <aside class="panel panel-input" aria-label="Nguồn văn bản và tùy chỉnh hiển thị">
+      <!-- Chọn 4 nguồn nạp bài -->
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Nguồn văn bản luyện đọc</h2>
+        </div>
+
+        <div class="source-tabs" role="tablist" aria-label="Chọn cách nạp bài đọc">
+          <button type="button" class="tab-btn active" data-source-tab="builder">5 thông số</button>
+          <button type="button" class="tab-btn" data-source-tab="paste">Dán chữ</button>
+          <button type="button" class="tab-btn" data-source-tab="docx">File .docx</button>
