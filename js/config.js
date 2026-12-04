@@ -9,8 +9,9 @@ const APP_CONFIG = {
   },
 
   defaults: {
-    // Điền sẵn Web App URL của Google Apps Script nếu muốn dùng chung cho mọi người truy cập
-    appsScriptUrl: '',
+    // Web App URL của Google Apps Script (lưu audio lên Drive, ghi lịch sử vào Sheets & lấy text từ URL)
+    appsScriptUrl:
+      'https://script.google.com/macros/s/AKfycbwhPjF7JVL5fi9nWz6KY5zDXWTUZK7h2-deBHyKw9IE64EHICfXymrI1BMA9uD5FoYc/exec',
     // Khuyến nghị để trống trên repo công khai; người dùng tự nhập vào ô Cấu hình để lưu cục bộ
     aiApiKey: '',
     gradingMode: 'auto', // 'auto' | 'local' | 'ai'
