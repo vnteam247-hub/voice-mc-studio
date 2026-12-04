@@ -91,4 +91,293 @@
           <h2>1. Nguồn văn bản luyện đọc</h2>
         </div>
 
-        <div class="source-tabs" role
+        <div class="source-tabs" role="tablist" aria-label="Chọn cách nạp bài đọc">
+          <button type="button" class="tab-btn active" data-source-tab="builder">5 thông số</button>
+          <button type="button" class="tab-btn" data-source-tab="paste">Dán chữ</button>
+          <button type="button" class="tab-btn" data-source-tab="docx">File .docx</button>
+          <button type="button" class="tab-btn" data-source-tab="url">Đường link</button>
+        </div>
+
+        <!-- Tab 1: Tạo từ 5 thông số -->
+        <div id="tab-builder" class="tab-panel active">
+          <div class="field">
+            <label for="contextInput">1. Ngữ cảnh</label>
+            <input
+              id="contextInput"
+              type="text"
+              list="contextSuggestions"
+              value="Giải đấu Golf"
+              placeholder="Ví dụ: Vùng quê, Giải đấu Golf..."
+            />
+            <datalist id="contextSuggestions">
+              <option value="Vùng quê"></option>
+              <option value="Giải đấu Golf"></option>
+              <option value="Bản tin kinh tế - xã hội"></option>
+              <option value="Lễ khai mạc &amp; sự kiện"></option>
+            </datalist>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="styleSelect">2. Kiểu thể loại</label>
+              <select id="styleSelect">
+                <option value="Bản tin">Bản tin (Phát thanh viên)</option>
+                <option value="Bài văn">Bài văn / Tản văn</option>
+                <option value="Bài thơ">Bài thơ</option>
+                <option value="Kịch bản MC">Kịch bản dẫn MC</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="wordCountInput">3. Số từ mục tiêu</label>
+              <input id="wordCountInput" type="number" min="50" max="1500" step="50" value="500" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="purposeInput">4. Mục đích luyện</label>
+            <input
+              id="purposeInput"
+              type="text"
+              value="Có nhiều từ ngữ L &amp; N, luyện ngữ điệu như phát thanh viên"
+              placeholder="Ví dụ: Nhiều từ L/N, nhấn trọng âm, truyền cảm..."
+            />
+          </div>
+
+          <div class="field">
+            <label for="notesInput">5. Lưu ý đặc biệt</label>
+            <input
+              id="notesInput"
+              type="text"
+              value="Các câu dài nhiều vế, có điểm ngắt nhịp rõ"
+              placeholder="Ví dụ: Câu dài, nhiều từ chuyên môn, nhịp chậm..."
+            />
+          </div>
+
+          <button id="generateTextBtn" type="button" class="btn btn-primary full-width">
+            Tạo bài luyện đọc
+          </button>
+        </div>
+
+        <!-- Tab 2: Copy / Paste trực tiếp -->
+        <div id="tab-paste" class="tab-panel">
+          <div class="field">
+            <label for="pasteTitleInput">Tiêu đề bài đọc (tùy chọn)</label>
+            <input id="pasteTitleInput" type="text" placeholder="Ví dụ: Bản tin sáng - Luyện âm L/N" />
+          </div>
+          <div class="field">
+            <label for="pasteTextarea">Dán nội dung văn bản</label>
+            <textarea
+              id="pasteTextarea"
+              rows="7"
+              placeholder="Dán đoạn văn, lời dẫn MC, bài thơ hoặc bản tin cần luyện đọc vào đây..."
+            ></textarea>
+          </div>
+          <button id="applyPasteBtn" type="button" class="btn btn-primary full-width">
+            Nạp văn bản vào khung đọc
+          </button>
+        </div>
+
+        <!-- Tab 3: Upload file Word (.docx) -->
+        <div id="tab-docx" class="tab-panel">
+          <div class="field">
+            <label for="docxFileInput">Chọn file Word (.docx)</label>
+            <input id="docxFileInput" type="file" accept=".docx" />
+          </div>
+          <p class="help-text">
+            Tài liệu <strong>.docx</strong> được đọc trực tiếp trên trình duyệt, không tải lên máy chủ ngoài.
+          </p>
+        </div>
+
+        <!-- Tab 4: Lấy nội dung từ Link (URL) -->
+        <div id="tab-url" class="tab-panel">
+          <div class="field">
+            <label for="articleUrlInput">Đường dẫn bài viết / trang web (URL)</label>
+            <input id="articleUrlInput" type="url" placeholder="https://..." />
+          </div>
+          <button id="fetchUrlBtn" type="button" class="btn btn-primary full-width">
+            Lấy nội dung từ Link
+          </button>
+          <p class="help-text">
+            Cần cấu hình Google Apps Script Web App URL ở mục <strong>Cấu hình Drive &amp; AI</strong> để lấy chữ ổn định.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tinh chỉnh kiểu chữ hiển thị trên khung đọc -->
+      <div class="card">
+        <div class="card-header">
+          <h2>2. Tùy chỉnh kiểu chữ khung đọc</h2>
+        </div>
+
+        <div class="field">
+          <label for="fontFamilySelect">Font chữ phổ biến</label>
+          <select id="fontFamilySelect">
+            <option value="'Be Vietnam Pro', sans-serif" selected>Be Vietnam Pro (Dễ đọc, hiện đại)</option>
+            <option value="'Inter', sans-serif">Inter (Gọn gàng, rõ nét)</option>
+            <option value="'Roboto', sans-serif">Roboto (Quen thuộc, dễ nhìn)</option>
+            <option value="'Lora', serif">Lora (Trữ tình, bài văn/MC)</option>
+            <option value="'Merriweather', serif">Merriweather (Trang trọng, bản tin)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fontSizeRange">Cỡ chữ: <strong id="fontSizeValue">28px</strong></label>
+            <input id="fontSizeRange" type="range" min="18" max="48" step="2" value="28" />
+          </div>
+
+          <div class="field">
+            <label for="fontStyleSelect">Kiểu chữ</label>
+            <select id="fontStyleSelect">
+              <option value="normal" selected>Bình thường</option>
+              <option value="bold">In đậm</option>
+              <option value="italic">In nghiêng</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggles-grid">
+          <label class="checkbox-inline">
+            <input id="highlightLNCheckbox" type="checkbox" checked />
+            <span>Gợi ý từ có L / N</span>
+          </label>
+          <label class="checkbox-inline">
+            <input id="showPauseMarksCheckbox" type="checkbox" checked />
+            <span>Vạch ngắt nhịp (/, //)</span>
+          </label>
+          <label class="checkbox-inline">
+            <input id="autoScrollFallbackCheckbox" type="checkbox" checked />
+            <span>Cuộn dự phòng nếu thiếu nhận diện</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CỘT PHẢI / PHẦN CHÍNH: NHẮC CHỮ, GHI ÂM, CAO ĐỘ & CHẤM LỖI -->
+    <section class="panel panel-stage" aria-label="Khung đọc, ghi âm và phân tích giọng nói">
+      <!-- Thanh điều khiển ghi âm & chấm điểm -->
+      <div class="card stage-controls">
+        <div class="primary-actions">
+          <button id="startRecordBtn" type="button" class="btn btn-record">
+            Bắt đầu đọc &amp; Ghi âm
+          </button>
+          <button id="pauseRecordBtn" type="button" class="btn btn-secondary" disabled>
+            Tạm dừng
+          </button>
+          <button id="stopGradeBtn" type="button" class="btn btn-accent" disabled>
+            Dừng &amp; Chấm bài
+          </button>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="prevSentenceBtn" type="button" class="btn btn-outline btn-sm">Câu trước</button>
+          <button id="nextSentenceBtn" type="button" class="btn btn-outline btn-sm">Câu sau</button>
+          <button id="saveDriveBtn" type="button" class="btn btn-outline btn-sm" disabled>
+            Lưu lên Drive
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung nhắc chữ & hiển thị kết quả bôi đỏ / tô vàng từng từ -->
+      <div class="card teleprompter-card">
+        <div class="teleprompter-meta">
+          <span id="docTitleDisplay" class="doc-title">Chưa có bài đọc</span>
+          <span id="wordCountBadge" class="badge badge-neutral">0 từ</span>
+        </div>
+
+        <div
+          id="teleprompterBox"
+          class="teleprompter-box"
+          style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 28px; font-weight: 400; font-style: normal;"
+          aria-live="polite"
+        >
+          Hãy tạo bài luyện ở cột bên trái (5 thông số), dán văn bản, tải file <strong>.docx</strong> hoặc nhập link, sau đó bấm <strong>Bắt đầu đọc &amp; Ghi âm</strong>.
+        </div>
+
+        <!-- Chú giải màu & thông tin từ đang chọn -->
+        <div class="legend-bar">
+          <span class="legend-item"><i class="swatch swatch-ln"></i> Gợi ý phụ âm L/N</span>
+          <span class="legend-item"><i class="swatch swatch-red"></i> Đỏ: Sai/thiếu từ hoặc lệch L/N</span>
+          <span class="legend-item"><i class="swatch swatch-yellow"></i> Vàng: Thiếu trọng âm/truyền cảm/rõ chữ</span>
+        </div>
+
+        <div id="wordInspector" class="word-inspector hidden">
+          <strong>Chi tiết từ:</strong> <span id="inspectorContent"></span>
+        </div>
+      </div>
+
+      <!-- Biểu đồ cao độ (Pitch) & Âm lượng theo thời gian thực -->
+      <div class="card pitch-card">
+        <div class="card-header-inline">
+          <h2>Biểu đồ cao độ lên xuống giọng (Hz) &amp; Nhịp độ</h2>
+          <div class="metrics-strip">
+            <span>Cao độ: <strong id="pitchRangeMetric">--</strong></span>
+            <span>Biến thiên: <strong id="pitchVariationMetric">--</strong></span>
+            <span>Tốc độ: <strong id="wpmMetric">0 từ/phút</strong></span>
+          </div>
+        </div>
+        <canvas id="pitchCanvas" width="800" height="150" aria-label="Biểu đồ cao độ giọng nói"></canvas>
+      </div>
+
+      <!-- Nghe lại bản ghi âm & Đánh giá giọng nói / MC -->
+      <div class="card feedback-card">
+        <h2>Đánh giá giọng nói &amp; Nghe lại đối chiếu</h2>
+
+        <audio id="playbackAudio" controls class="audio-player"></audio>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <span class="score-label">Độ chính xác từ / L-N</span>
+            <strong id="accuracyScoreText" class="score-value">--</strong>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Trọng âm &amp; Ngữ điệu MC</span>
+            <strong id="mcToneScoreText" class="score-value">--</strong>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Tốc độ đọc trung bình</span>
+            <strong id="avgWpmScoreText" class="score-value">-- từ/phút</strong>
+          </div>
+        </div>
+
+        <div id="mcFeedbackBox" class="mc-feedback-box">
+          <p class="placeholder-text">
+            Sau khi bấm <strong>Dừng &amp; Chấm bài</strong>, hệ thống sẽ hiển thị đánh giá cơ bản khi luyện MC (biên độ lên xuống giọng, nhịp ngắt nghỉ, độ rõ chữ, điểm mạnh và điểm cần cải thiện).
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- KHU VỰC E: LỊCH SỬ LUYỆN TẬP -->
+  <section class="container history-section" aria-label="Lịch sử luyện tập">
+    <div class="card">
+      <div class="card-header-inline">
+        <div>
+          <h2>Lịch sử luyện tập</h2>
+          <p class="subtitle">Lưu gồm: dữ liệu đầu vào, kết quả làm, đánh giá MC, thời gian thực hiện &amp; tốc độ từ/phút</p>
+        </div>
+        <div class="history-actions">
+          <input id="historyFilterInput" type="search" placeholder="Tìm theo ngữ cảnh, kiểu bài, ngày..." />
+          <button id="clearHistoryBtn" type="button" class="btn btn-outline btn-sm">Xóa lịch sử máy</button>
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="history-list">
+        <p class="placeholder-text">Chưa có lượt luyện tập nào được lưu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÁC MODULE JAVASCRIPT -->
+  <script src="js/config.js"></script>
+  <script src="js/input-manager.js"></script>
+  <script src="js/text-formatter.js"></script>
+  <script src="js/recorder-pitch.js"></script>
+  <script src="js/teleprompter-grader.js"></script>
+  <script src="js/ai-mc-grader.js"></script>
+  <script src="js/history-store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
